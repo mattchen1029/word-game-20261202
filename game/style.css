@@ -1,0 +1,278 @@
+/* Wordlap — warm paper, dark ink, one loud accent. Big letters, readable at a glance. */
+:root {
+  --paper: #fdf3dd;
+  --paper-2: #fffaf0;
+  --ink: #2b2118;
+  --ink-soft: #6b5d4f;
+  --accent: #e4572e;
+  --accent-dark: #b73e1d;
+  --link: #e4572e;
+  --good: #1e7d46;
+  --bad: #c0392b;
+  --gold: #f2a007;
+  --line: #e5d5b8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+}
+
+#app {
+  max-width: 880px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+.screen.hidden { display: none; }
+
+.kicker {
+  margin: 6px 0 0;
+  text-align: center;
+  letter-spacing: 0.35em;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.title {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 84px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-weight: 900;
+}
+.title .lap { color: var(--accent); }
+.title.small { font-size: 52px; }
+
+.tagline {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 20px;
+  color: var(--ink-soft);
+}
+
+/* ---- how to play ---- */
+.howto {
+  margin: 26px auto 0;
+  max-width: 640px;
+  background: var(--paper-2);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 24px 14px;
+}
+.howto h2 { margin: 0 0 8px; font-size: 22px; }
+.howto ol { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.65; }
+.howto li { margin-bottom: 2px; }
+
+.demo-word { letter-spacing: 0.08em; }
+.link {
+  color: var(--link);
+  font-weight: 900;
+  background: #ffe3d6;
+  border-radius: 4px;
+  padding: 0 3px;
+}
+.demo-chain {
+  margin: 14px 0 6px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.demo-chain .arrow { color: var(--accent); margin: 0 4px; }
+.rules-line { margin: 8px 0 0; font-size: 16px; line-height: 1.5; }
+
+/* ---- buttons ---- */
+.big-btn {
+  display: block;
+  margin: 26px auto 0;
+  padding: 15px 44px;
+  font-size: 22px;
+  font-weight: 800;
+  font-family: inherit;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--accent-dark);
+}
+.big-btn:hover { background: #ef6540; }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-dark); }
+
+.btn {
+  padding: 12px 20px;
+  font-size: 17px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn:hover { background: #ef6540; }
+.btn.ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 2px solid var(--line);
+}
+.btn.ghost:hover { border-color: var(--ink-soft); color: var(--ink); }
+.btn.small { padding: 8px 14px; font-size: 14px; }
+
+.foot { margin-top: 18px; text-align: center; color: var(--ink-soft); font-size: 14px; }
+
+/* ---- HUD ---- */
+.hud {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.hud-box {
+  flex: 1;
+  background: var(--paper-2);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px 10px;
+  text-align: center;
+}
+.hud-label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.hud-value { font-size: 34px; font-weight: 900; line-height: 1.1; }
+.hud-value.big { font-size: 64px; color: var(--accent); }
+.time-bar {
+  height: 8px;
+  margin-top: 4px;
+  background: #f0e3c8;
+  border-radius: 99px;
+  overflow: hidden;
+}
+#time-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--good);
+  border-radius: 99px;
+  transition: width 0.15s linear, background 0.3s;
+}
+#time-fill.low { background: var(--bad); }
+
+/* ---- chain ---- */
+.chain {
+  background: var(--paper-2);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 20px;
+  min-height: 220px;
+}
+.chain-word {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.chain-word .link { font-size: 30px; }
+.chain-word.latest { color: var(--accent-dark); }
+.chain-word .tail { color: var(--ink-soft); font-weight: 700; font-size: 20px; }
+.chain-word.new { animation: pop 0.25s ease-out; }
+@keyframes pop { from { transform: scale(0.92); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
+
+/* ---- prompt + entry ---- */
+.prompt { margin: 18px 0 10px; text-align: center; font-size: 19px; }
+.prompt-label { color: var(--ink-soft); }
+.prompt-link {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: var(--link);
+  background: #ffe3d6;
+  border-radius: 8px;
+  padding: 2px 12px;
+  margin: 0 4px;
+}
+.prompt-len { color: var(--ink-soft); font-size: 15px; }
+
+.entry {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+#word-input {
+  flex: 1;
+  max-width: 340px;
+  padding: 13px 16px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  outline: none;
+}
+#word-input:focus { border-color: var(--accent); }
+#word-input.shake { animation: shake 0.3s; border-color: var(--bad); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+.feedback {
+  min-height: 26px;
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+.feedback.info { color: var(--ink-soft); }
+
+#btn-restart { display: block; margin: 18px auto 0; }
+
+/* ---- end screen ---- */
+.results {
+  margin: 22px auto 0;
+  max-width: 560px;
+  background: var(--paper-2);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 24px;
+  text-align: center;
+}
+.result-big .hud-label { font-size: 14px; }
+.result-row {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 17px;
+}
+#screen-end h2 { text-align: center; margin: 24px 0 8px; font-size: 20px; }
+.end-chain {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.9;
+}
+.end-chain .link { font-size: 20px; }
+.end-chain .arrow { color: var(--accent); margin: 0 3px; }
